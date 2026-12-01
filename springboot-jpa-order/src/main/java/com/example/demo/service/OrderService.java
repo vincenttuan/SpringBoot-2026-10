@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
+import com.example.demo.model.OrderStatus;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
@@ -55,6 +56,12 @@ public class OrderService {
 					.orElseThrow(() -> new NoSuchElementException("查無這張訂單的指定明細"));
 	}
 	
-	
+	// 修改, 刪除或結帳前的共用檢查
+	// 判斷訂單狀態是否是 PENDING_PAYMENT ?
+	private void checkEditable(Order order) {
+		if(order.getStatus() != OrderStatus.PENDING_PAYMENT || order.getInvoice() != null) {
+			throw new IllegalStateException("只有在待付款或未開立發票可以進行此操作!");
+		}
+	}
 	
 }
