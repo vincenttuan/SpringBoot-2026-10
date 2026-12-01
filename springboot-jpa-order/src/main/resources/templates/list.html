@@ -5,6 +5,45 @@
 		<title>Order List</title>
 	</head>
 	<body>
-		<p th:text="${orders}"></p>
+		<h1>訂單清單</h1>
+		<h2>新增訂單</h2>
+		
+		<hr />
+		<!-- orders 是 Controller 放進 Model 的資料 -->
+		<p th:if="${#lists.isEmpty(orders)}">
+			目前沒有訂單資料
+		</p>
+		
+		<table th:unless="${#lists.isEmpty(orders)}">
+			<thead>
+				<tr>
+					<th>訂單編號</th>
+					<th>訂單狀態</th>
+					<th>總金額</th>
+					<th>發票號碼</th>
+					<th>操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- 逐筆取出 orders, 每一筆叫做 order -->
+				<tr th:each="order : ${orders}">
+					<td th:text="${order.id}"></td>
+					<td th:text="${order.status}"></td>
+					<td th:text="${order.total}"></td>
+					<td th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></td>
+					<td>
+						查看細目
+					</td>
+				</tr>
+			</tbody>
+			
+		</table>
 	</body>
 </html>
+
+
+
+
+
+
+
