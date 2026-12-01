@@ -103,8 +103,6 @@ public class OrderService {
 				item.getQuantity(), 
 				item.getUnitPrice(), 
 				subTotal);
-		
-		
 	}
 	
 }
