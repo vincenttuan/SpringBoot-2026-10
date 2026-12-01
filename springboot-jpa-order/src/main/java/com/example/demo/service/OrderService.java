@@ -7,9 +7,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.demo.dto.OrderItemForm;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
+import com.example.demo.model.Product;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
@@ -64,4 +66,30 @@ public class OrderService {
 		}
 	}
 	
+	// 查商品, 建立明細, 單價由後端資料庫決定
+	private OrderItem buildItem(OrderItemForm form) {
+		Product product = productRepository.findById(form.getProductId())
+									.orElseThrow(() -> new NoSuchElementException("查無商品"));
+		
+		if(product.getPrice() == null || product.getPrice() < 0) {
+			throw new IllegalStateException("商品價格不合法");
+		}
+		
+		OrderItem item = new OrderItem();
+		item.setProduct(product);;
+		item.setQuantity(form.getQuantity());
+		item.setUnitPrice(product.getPrice());
+		
+		return item;
+	}
+	
 }
+
+
+
+
+
+
+
+
+
