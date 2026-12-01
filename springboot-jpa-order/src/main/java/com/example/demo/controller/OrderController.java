@@ -1,0 +1,26 @@
+package com.example.demo.controller;
+
+/**
+| 功能 | Spring 接收的方法 | 網址 | 隱藏欄位 |
+=========================================
+| 清單 | GET | /orders | 無 |
+| 詳細 | GET | /orders/{orderId} | 無 |
+| 建立空訂單 | POST | /orders | 無 |
+| 加入明細 | POST | /orders/{orderId}/items | 無 |
+| 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update | _method=PATCH |
+| 刪除明細 | DELETE | /orders/{orderId}/items/{itemId}/delete | _method=DELETE |
+| 指派人員 | PUT | /orders/{orderId}/staffs | _method=PUT |
+| 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId} | _method=DELETE |
+| 結帳 | POST | /orders/{orderId}/checkout | 無 |
+| 取消訂單 | PATCH | /orders/{orderId}/cancel | _method=PATCH
+
+| 狀態 | 明細增刪修改 | 結帳 | 取消 | 人員指派／解除 |
+======================================================================
+| PENDING_PAYMENT | 可以，且必須尚未開票 | 有明細且尚未開票時可以 | 可以 | 可以 |
+| PAID | 不可以 | 不可重複結帳 | 可以，保留發票 | 可以 |
+| CANCELLED | 不可以 | 不可以 | 不可重複取消 | 可以
+
+*/
+public class OrderController {
+	
+}
