@@ -7,11 +7,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.demo.dto.OrderDto;
 import com.example.demo.dto.OrderItemForm;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
 import com.example.demo.model.Product;
+import com.example.demo.model.Staff;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
@@ -81,6 +83,28 @@ public class OrderService {
 		item.setUnitPrice(product.getPrice());
 		
 		return item;
+	}
+	
+	// 轉換一位處理人員
+	// Staff 轉 OrderDto.StaffDto
+	private OrderDto.StaffDto toStaffDto(Staff staff) {
+		return new OrderDto.StaffDto(staff.getId(), staff.getName());
+	}
+	
+	// 轉換一筆明細
+	// OrderItem 轉 OrderDto.ItemDto
+	private OrderDto.ItemDto toItemDto(OrderItem item) {
+		// 計算 subTotal
+		Long subTotal = (long)item.getUnitPrice() * item.getQuantity();
+		
+		return new OrderDto.ItemDto(item.getId(), 
+				item.getProduct().getId(), 
+				item.getProduct().getName(), 
+				item.getQuantity(), 
+				item.getUnitPrice(), 
+				subTotal);
+		
+		
 	}
 	
 }
