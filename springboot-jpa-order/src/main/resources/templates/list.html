@@ -32,7 +32,9 @@
 					<td th:text="${order.total}"></td>
 					<td th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></td>
 					<td>
+						<a th:href="@{/orders/{id}(id=${order.id})}">
 						查看細目
+						</a>
 					</td>
 				</tr>
 			</tbody>
