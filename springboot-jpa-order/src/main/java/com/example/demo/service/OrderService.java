@@ -76,7 +76,7 @@ public class OrderService {
 		}
 		
 		OrderItem item = new OrderItem();
-		item.setProduct(product);;
+		item.setProduct(product);
 		item.setQuantity(form.getQuantity());
 		item.setUnitPrice(product.getPrice());
 		
