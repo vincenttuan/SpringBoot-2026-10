@@ -45,8 +45,14 @@ public class OrderService {
 	}
 	
 	// 查詢全部訂單, 每一筆訂單都要轉成 OrderDto
+	@Transactional(readOnly = true)
 	public List<OrderDto> findAll() {
 		return orderRepository.findAllWithItems().stream().map(this::toOrderDto).toList();
+	}
+	
+	@Transactional(readOnly = true)
+	public OrderDto findById(Integer orderId) {
+		return toOrderDto(getOrder(orderId));
 	}
 	
 	
