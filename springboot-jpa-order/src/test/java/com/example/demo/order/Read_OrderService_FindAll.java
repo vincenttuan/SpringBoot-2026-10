@@ -15,7 +15,7 @@ public class Read_OrderService_FindAll {
 	@Test
 	public void findAll() {
 		
-		System.out.println(orderService.findAll());
+		orderService.findAll().forEach(System.out::println);
 		
 	}
 	
