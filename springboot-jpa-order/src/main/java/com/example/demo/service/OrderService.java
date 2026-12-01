@@ -1,12 +1,14 @@
 package com.example.demo.service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.demo.model.Order;
+import com.example.demo.model.OrderItem;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
@@ -38,5 +40,21 @@ public class OrderService {
 	}
 	
 	// ---------- 以下是共用的小方法 ----------
+	
+	// 查出訂單, 找不到就停止
+	private Order getOrder(Integer orderId) {
+		return orderRepository.findByIdWithItems(orderId)
+							  .orElseThrow(() -> new NoSuchElementException("查無訂單"));
+	}
+	
+	// 在指定訂單中找明細
+	private OrderItem getItem(Order order, Integer itemId) {
+		return order.getItems().stream()
+					.filter(item -> item.getId().equals(itemId))
+					.findFirst()
+					.orElseThrow(() -> new NoSuchElementException("查無這張訂單的指定明細"));
+	}
+	
+	
 	
 }
