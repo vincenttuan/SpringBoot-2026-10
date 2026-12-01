@@ -44,6 +44,12 @@ public class OrderService {
 		return savedOrder.getId();
 	}
 	
+	// 查詢全部訂單, 每一筆訂單都要轉成 OrderDto
+	public List<OrderDto> findAll() {
+		return orderRepository.findAllWithItems().stream().map(this::toOrderDto).toList();
+	}
+	
+	
 	// ---------- 以下是共用的小方法 ----------
 	
 	// 查出訂單, 找不到就停止
