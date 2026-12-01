@@ -37,6 +37,6 @@ public class OrderService {
 		return savedOrder.getId();
 	}
 	
-	
+	// ---------- 以下是共用的小方法 ----------
 	
 }
