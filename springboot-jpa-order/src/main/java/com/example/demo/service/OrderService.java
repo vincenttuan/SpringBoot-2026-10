@@ -105,6 +105,26 @@ public class OrderService {
 				subTotal);
 	}
 	
+	// 轉換一筆訂單
+	// Order 轉 OrderDto
+	private OrderDto toOrderDto(Order order) {
+		
+		List<OrderDto.StaffDto> staffs = order.getStaffs().stream().map(this::toStaffDto).toList();
+		
+		List<OrderDto.ItemDto> items = order.getItems().stream().map(this::toItemDto).toList();
+		
+		long total = items.stream().mapToLong(OrderDto.ItemDto::getSubTotal).sum();
+		
+		String invoiceNo = order.getInvoice() == null ? null : order.getInvoice().getInvoiceNo();
+		
+		return new OrderDto(order.getId(), 
+				order.getStatus(), 
+				total, 
+				invoiceNo, 
+				items, 
+				staffs);
+	}
+	
 }
 
 

@@ -2,9 +2,7 @@ package com.example.demo.dto;
 
 import java.util.List;
 
-import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
-import com.example.demo.model.Staff;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -56,8 +54,8 @@ public class OrderDto {
 	private OrderStatus status;
 	private Long total;
 	private String invoiceNo;
-	private List<OrderItem> items;
-	private List<Staff> staffs;
+	private List<ItemDto> items;
+	private List<StaffDto> staffs;
 	
 	// 定義明細的回傳格式
 	@Data
