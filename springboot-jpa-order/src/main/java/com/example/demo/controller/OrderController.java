@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.example.demo.service.OrderService;
@@ -50,6 +51,16 @@ public class OrderController {
 		model.addAttribute("order", orderService.findById(orderId));
 		return "detail";
 	}
+	
+	// 新增訂單主檔(建立空訂單)
+	@PostMapping
+	public String create() {
+		Integer orderId = orderService.createEmpty();
+		
+		// 建立成功, 進入訂單詳細頁
+		return "redirect/orders/" + orderId;
+	}
+	
 }
 
 
