@@ -55,6 +55,19 @@ public class OrderService {
 		return toOrderDto(getOrder(orderId));
 	}
 	
+	// 加入一筆商品明細
+	public void addItem(Integer orderId, OrderItemForm orderItemForm) {
+		Order order = getOrder(orderId);
+		checkEditable(order);
+		
+		// 將 orderItemForm 轉 OrderItem
+		OrderItem item = buildItem(orderItemForm);
+		
+		// 將 item 加入到 order 中
+		order.addItem(item);
+		
+	}
+	
 	
 	// ---------- 以下是共用的小方法 ----------
 	
