@@ -97,9 +97,12 @@ public class OrderService {
 		// 建立發票檔
 		Invoice invoice = new Invoice();
 		invoice.setInvoiceNo(invoiceNo);
+		invoice.setOrder(order);
+		
+		// 先把發票檔存到資料庫
+		invoiceRepository.save(invoice);
 		
 		// 關聯設定
-		invoice.setOrder(order);
 		order.setInvoice(invoice);
 	}
 	
