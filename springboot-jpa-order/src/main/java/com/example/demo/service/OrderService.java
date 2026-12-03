@@ -97,13 +97,11 @@ public class OrderService {
 		// 建立發票檔
 		Invoice invoice = new Invoice();
 		invoice.setInvoiceNo(invoiceNo);
-		invoice.setOrder(order);
+		invoice.setOrder(order); // 由 invoice 維護與 order 之間的關聯
 		
 		// 先把發票檔存到資料庫
 		invoiceRepository.save(invoice);
 		
-		// 關聯設定
-		order.setInvoice(invoice);
 	}
 	
 	
