@@ -87,6 +87,21 @@
 			<button type="submit">指派</button>
 		</form>
 		
+		<hr />
+		
+		<h2>結帳與發票</h2>
+		<form th:object="${checkoutForm}" method="post">
+			
+			結帳金額: <span th:text="${order.total}"></span><p />
+			發票號碼: <input type="text" 
+						  th:field="*{invoiceNo}"
+						  maxlength="10"
+						  pattern="[A-Z]{2}[0-9]{8}" 
+						  placeholder="例如: GH00000010"
+						  required><p /> 
+			<button type="submit">結帳並開立發票</button>
+		</form>
+		
 	</body>
 </html>
 
