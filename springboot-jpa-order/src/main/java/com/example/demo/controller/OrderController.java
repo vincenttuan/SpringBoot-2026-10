@@ -76,7 +76,7 @@ public class OrderController {
 	
 	// 將商品明細加入到指定訂單
 	@PostMapping("/{orderId}/items")
-	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm, Model model) {
+	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm) {
 		// 加入明細
 		orderService.addItem(orderId, orderItemForm);
 		
@@ -86,7 +86,7 @@ public class OrderController {
 	
 	// 指派人員給訂單
 	@PostMapping("/{orderId}/staffs")
-	public String addStaff(@PathVariable Integer orderId, @RequestParam Integer staffId, Model model) {
+	public String addStaff(@PathVariable Integer orderId, @RequestParam Integer staffId) {
 		// 加入人員
 		orderService.addStaff(orderId, staffId);
 		
@@ -95,7 +95,16 @@ public class OrderController {
 		
 	}
 	
-	
+	// 結帳: 更新訂單狀態
+	@PostMapping("/{orderId}/checkout")
+	public String checkout(@PathVariable Integer orderId, CheckoutForm checkoutForm) {
+		// 結帳
+		orderService.checkout(orderId, checkoutForm);
+		
+		// 結帳成功, 重新進入訂單詳細頁
+		return "redirect:/orders/" + orderId;
+		
+	}
 	
 }
 

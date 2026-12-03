@@ -7,8 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.demo.dto.CheckoutForm;
 import com.example.demo.dto.OrderDto;
 import com.example.demo.dto.OrderItemForm;
+import com.example.demo.model.Invoice;
 import com.example.demo.model.Order;
 import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
@@ -78,6 +80,24 @@ public class OrderService {
 		
 		// 加入到 order
 		order.addStaff(staff);
+		
+	}
+	
+	// 結帳
+	public void checkout(Integer orderId, CheckoutForm checkoutForm) {
+		Order order = getOrder(orderId);
+		checkEditable(order);
+		
+		// 訂單狀態: 已結帳
+		order.setStatus(OrderStatus.PAID);
+		
+		// 發票號碼
+		String invoiceNo = checkoutForm.getInvoiceNo();
+		
+		// 建立發票檔
+		Invoice invoice = new Invoice();
+		invoice.setInvoiceNo(invoiceNo);
+		invoice.setOrder(order);
 		
 	}
 	
