@@ -69,6 +69,23 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 將商品明細加入到指定訂單
+	@PostMapping("/{orderId}/items")
+	public String addItem(@PathVariable Integer orderId, OrderItemForm orderItemForm, Model model) {
+		// 加入明細
+		orderService.addItem(orderId, orderItemForm);
+		
+		// 提供新增明細表單使用
+		OrderItemForm form = new OrderItemForm();
+		form.setQuantity(1);
+		
+		model.addAttribute("orderItemForm", form);
+		
+		// 建立商品明細成功, 重新進入訂單詳細頁
+		return "redirect:/orders/" + orderId;
+	}
+	
+	
 }
 
 
