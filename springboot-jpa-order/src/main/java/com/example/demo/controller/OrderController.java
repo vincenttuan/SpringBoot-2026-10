@@ -58,7 +58,7 @@ public class OrderController {
 		Integer orderId = orderService.createEmpty();
 		
 		// 建立成功, 進入訂單詳細頁
-		return "redirect/orders/" + orderId;
+		return "redirect:/orders/" + orderId;
 	}
 	
 }
