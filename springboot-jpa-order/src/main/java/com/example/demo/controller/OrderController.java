@@ -54,9 +54,9 @@ public class OrderController {
 		model.addAttribute("order", orderService.findById(orderId));
 		
 		// 提供新增明細表單使用
-		OrderItemForm form = new OrderItemForm();
-		form.setQuantity(1);
-		model.addAttribute("orderItemForm", form);
+		OrderItemForm orderItemForm = new OrderItemForm();
+		orderItemForm.setQuantity(1);
+		model.addAttribute("orderItemForm", orderItemForm);
 		
 		// 提供結帳時表單使用
 		CheckoutForm checkoutForm= new CheckoutForm();
