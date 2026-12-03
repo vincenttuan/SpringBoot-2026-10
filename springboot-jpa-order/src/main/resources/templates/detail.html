@@ -6,8 +6,9 @@
 	</head>
 	<body>
 		<h1>訂單詳細內容</h1>
+		<!-- 
 		<p th:text="${order.items}"></p>
-		
+		 -->
 		<!-- items 有 明細編號(id), 商品名稱(productName), 單價(unitPrice), 數量(quantity), 小計(subTotal) -->
 		<!-- 請用 table 標籤來呈現明細內容 -->
 		<p>
@@ -24,7 +25,7 @@
 		</p>
 		<hr />
 		<h2>商品明細</h2>
-		<table th:unless="${#lists.isEmpty(order.items)}">
+		<table th:unless="${#lists.isEmpty(order.items)}" border="1">
 			<thead>
 				<tr>
 					<th>明細編號</th>
