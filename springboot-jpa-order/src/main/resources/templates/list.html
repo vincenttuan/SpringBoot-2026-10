@@ -7,7 +7,9 @@
 	<body>
 		<h1>訂單清單</h1>
 		<h2>新增訂單</h2>
-		
+		<form th:action="@{/orders}" method="post">
+			<button type="submit">新增訂單</button>
+		</form>
 		<hr />
 		<!-- orders 是 Controller 放進 Model 的資料 -->
 		<p th:if="${#lists.isEmpty(orders)}">
