@@ -78,6 +78,7 @@ public class OrderService {
 		
 		// 加入到 order
 		order.addStaff(staff);
+		
 	}
 	
 	
