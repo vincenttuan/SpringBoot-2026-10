@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.example.demo.dto.OrderItemForm;
 import com.example.demo.service.OrderService;
 
 /**
@@ -49,6 +50,13 @@ public class OrderController {
 	@GetMapping("/{orderId}")
 	public String orderDetail(@PathVariable Integer orderId, Model model) {
 		model.addAttribute("order", orderService.findById(orderId));
+		
+		// 提供新增明細表單使用
+		OrderItemForm form = new OrderItemForm();
+		form.setQuantity(1);
+		
+		model.addAttribute("orderItemForm", form);
+		
 		return "detail";
 	}
 	

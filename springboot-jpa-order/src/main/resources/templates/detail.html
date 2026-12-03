@@ -48,8 +48,11 @@
 			</tbody>
 			
 		</table>
-		
-		
+		<hr />
+		<h2>加入商品明細</h2>
+		<form th:object="${orderItemForm}">
+			商品編號: <input type="number" th:field="" />
+		</form>
 	</body>
 </html>
 
