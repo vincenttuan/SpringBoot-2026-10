@@ -10,6 +10,44 @@
 		
 		<!-- items 有 明細編號(id), 商品名稱(productName), 單價(unitPrice), 數量(quantity), 小計(subTotal) -->
 		<!-- 請用 table 標籤來呈現明細內容 -->
+		<p>
+			訂單編號: <span th:text="${order.id}"></span>
+		</p>
+		<p>
+			訂單狀態: <span th:text="${order.status}"></span>
+		</p>
+		<p>
+			訂單總額: <span th:text="${order.total}"></span>
+		</p>
+		<p>
+			發票號碼: <span th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></span>
+		</p>
+		<hr />
+		<h2>商品明細</h2>
+		<table th:unless="${#lists.isEmpty(order.items)}">
+			<thead>
+				<tr>
+					<th>明細編號</th>
+					<th>商品名稱</th>
+					<th>單價</th>
+					<th>數量</th>
+					<th>小計</th>
+					<th>操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="item : ${order.items}">
+					<td th:text="${item.id}"></td>
+					<td th:text="${item.productName}"></td>
+					<td th:text="${item.unitPrice}"></td>
+					<td th:text="${item.quantity}"></td>
+					<td th:text="${item.subTotal}"></td>
+					<td></td>
+				</tr>
+			</tbody>
+			
+		</table>
+		
 		
 	</body>
 </html>
