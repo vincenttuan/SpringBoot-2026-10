@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.example.demo.dto.CheckoutForm;
 import com.example.demo.dto.OrderItemForm;
 import com.example.demo.service.OrderService;
 
@@ -55,8 +56,11 @@ public class OrderController {
 		// 提供新增明細表單使用
 		OrderItemForm form = new OrderItemForm();
 		form.setQuantity(1);
-		
 		model.addAttribute("orderItemForm", form);
+		
+		// 提供結帳時表單使用
+		CheckoutForm checkoutForm= new CheckoutForm();
+		model.addAttribute("checkoutForm", checkoutForm);
 		
 		return "detail";
 	}
@@ -76,12 +80,6 @@ public class OrderController {
 		// 加入明細
 		orderService.addItem(orderId, orderItemForm);
 		
-		// 提供新增明細表單使用
-		OrderItemForm form = new OrderItemForm();
-		form.setQuantity(1);
-		
-		model.addAttribute("orderItemForm", form);
-		
 		// 建立商品明細成功, 重新進入訂單詳細頁
 		return "redirect:/orders/" + orderId;
 	}
@@ -91,12 +89,6 @@ public class OrderController {
 	public String addStaff(@PathVariable Integer orderId, @RequestParam Integer staffId, Model model) {
 		// 加入人員
 		orderService.addStaff(orderId, staffId);
-		
-		// 提供新增明細表單使用
-		OrderItemForm form = new OrderItemForm();
-		form.setQuantity(1);
-		
-		model.addAttribute("orderItemForm", form);
 		
 		// 加入人員成功, 重新進入訂單詳細頁
 		return "redirect:/orders/" + orderId;
