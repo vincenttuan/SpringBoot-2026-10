@@ -90,7 +90,7 @@
 		<hr />
 		
 		<h2>結帳與發票</h2>
-		<form th:object="${checkoutForm}" method="post">
+		<form th:action="@{/orders/{id}/checkout(id=${order.id})}" th:object="${checkoutForm}" method="post">
 			
 			結帳金額: <span th:text="${order.total}"></span><p />
 			發票號碼: <input type="text" 
