@@ -82,6 +82,11 @@
 		
 		<h2>加入處理人員</h2>
 		
+		<form th:action="@{/orders/{id}/staffs(id=${order.id})}" method="post">
+			人員編號: <input type="number" name="staffId" /> 
+			<button type="submit">指派</button>
+		</form>
+		
 	</body>
 </html>
 

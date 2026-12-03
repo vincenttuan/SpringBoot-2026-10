@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.dto.OrderItemForm;
 import com.example.demo.service.OrderService;
@@ -84,6 +85,24 @@ public class OrderController {
 		// 建立商品明細成功, 重新進入訂單詳細頁
 		return "redirect:/orders/" + orderId;
 	}
+	
+	// 指派人員給訂單
+	@PostMapping("/{orderId}/staffs")
+	public String addStaff(@PathVariable Integer orderId, @RequestParam Integer staffId, Model model) {
+		// 加入人員
+		orderService.addStaff(orderId, staffId);
+		
+		// 提供新增明細表單使用
+		OrderItemForm form = new OrderItemForm();
+		form.setQuantity(1);
+		
+		model.addAttribute("orderItemForm", form);
+		
+		// 加入人員成功, 重新進入訂單詳細頁
+		return "redirect:/orders/" + orderId;
+		
+	}
+	
 	
 	
 }
