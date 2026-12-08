@@ -41,7 +41,7 @@
 					<td th:text="${item.id}"></td>
 					<td th:text="${item.productName}"></td>
 					<td th:text="${item.unitPrice}"></td>
-					<td th:text="${item.quantity}">
+					<td>
 						
 						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/update(
 														orderId=${order.id}, 
