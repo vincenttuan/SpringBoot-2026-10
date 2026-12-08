@@ -114,6 +114,18 @@ public class OrderService {
 		order.removeItem(item); // 移除項目
 	}
 	
+	// 修改數量
+	public void updateQuantity(Integer orderId, Integer itemId, Integer qty) {
+		Order order = getOrder(orderId);
+		checkEditable(order);
+		
+		// 取得 item 物件
+		OrderItem item = getItem(order, itemId);
+		// 設定數量
+		item.setQuantity(qty);
+		
+	}
+	
 	// ---------- 以下是共用的小方法 ----------
 	
 	// 查出訂單, 找不到就停止
