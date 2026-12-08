@@ -41,7 +41,20 @@
 					<td th:text="${item.id}"></td>
 					<td th:text="${item.productName}"></td>
 					<td th:text="${item.unitPrice}"></td>
-					<td th:text="${item.quantity}"></td>
+					<td th:text="${item.quantity}">
+						
+						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/update(
+														orderId=${order.id}, 
+														itemId=${item.id})}">
+							
+							<input type="hidden" name="_method" value="PATCH">
+							<input type="number" 
+								   th:value="${item.quantity}" 
+								   onkeydown="if(event.key == 'Enter') this.form.requestSubmit(); " />
+							
+						</form>
+					
+					</td>
 					<td th:text="${item.subTotal}"></td>
 					<td>
 						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/delete(
