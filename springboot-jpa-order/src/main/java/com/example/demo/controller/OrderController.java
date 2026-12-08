@@ -27,7 +27,7 @@ import jakarta.validation.Valid;
 | 加入明細 | POST | /orders/{orderId}/items | 無 |
 | 刪除明細 | DELETE | /orders/{orderId}/items/{itemId}/delete | _method=DELETE |
 | 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update | _method=PATCH |
-| 指派人員 | PUT | /orders/{orderId}/staffs | _method=PUT |
+| 指派人員 | POST | /orders/{orderId}/staffs | _method=PUT |
 | 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId} | _method=DELETE |
 | 結帳 | POST | /orders/{orderId}/checkout | 無 |
 | 取消訂單 | PATCH | /orders/{orderId}/cancel | _method=PATCH
@@ -134,6 +134,16 @@ public class OrderController {
 		return "redirect:/orders/" + orderId;
 	}
 	
+	// 解除指派 /orders/{orderId}/staffs/{staffId}
+	@DeleteMapping("/{orderId}/staffs/{staffId}")
+	public String removeStaff(@PathVariable Integer orderId, @PathVariable Integer staffId) {
+		
+		// 解除指派
+		orderService.removeStaff(orderId, staffId);
+		
+		// 解除指派成功, 重新進入訂單詳細頁
+		return "redirect:/orders/" + orderId;
+	}
 	
 }
 
