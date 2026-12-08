@@ -44,7 +44,7 @@
 					<td th:text="${item.quantity}"></td>
 					<td th:text="${item.subTotal}"></td>
 					<td>
-						<form method="post" th:action="@{/{orderId}/items/{itemId}/delete(
+						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/delete(
 														orderId=${order.id}, 
 														itemId=${item.id})}">
 							
