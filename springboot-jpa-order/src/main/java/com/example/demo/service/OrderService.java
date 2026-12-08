@@ -73,7 +73,6 @@ public class OrderService {
 	// 加入指定人員
 	public void addStaff(Integer orderId, Integer staffId) {
 		Order order = getOrder(orderId);
-		checkEditable(order);
 		
 		// 找到 Staff
 		Staff staff = staffRepository.findById(staffId).orElseThrow(() -> new NoSuchElementException("查無處理人員"));
