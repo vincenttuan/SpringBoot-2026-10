@@ -2,146 +2,174 @@
 <html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<meta charset="UTF-8">
-		<title>訂單詳細內容</title>
-	</head>
-	<body>
-		<h1>訂單詳細內容</h1>
-		<!-- 
-		<p th:text="${order.items}"></p>
-		 -->
-		<!-- items 有 明細編號(id), 商品名稱(productName), 單價(unitPrice), 數量(quantity), 小計(subTotal) -->
-		<!-- 請用 table 標籤來呈現明細內容 -->
-		<p>
-			訂單編號: <span th:text="${order.id}"></span>
-		</p>
-		<p>
-			訂單狀態: <span th:text="${order.status}"></span>
-		</p>
-		<p>
-			訂單總額: <span th:text="${order.total}"></span>
-		</p>
-		<p>
-			發票號碼: <span th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></span>
-		</p>
-		<hr />
-		<h2>商品明細</h2>
-		<table th:unless="${#lists.isEmpty(order.items)}" border="1">
-			<thead>
-				<tr>
-					<th>明細編號</th>
-					<th>商品名稱</th>
-					<th>單價</th>
-					<th>數量</th>
-					<th>小計</th>
-					<th>操作</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="item : ${order.items}">
-					<td th:text="${item.id}"></td>
-					<td th:text="${item.productName}"></td>
-					<td th:text="${item.unitPrice}"></td>
-					<td>
-						
-						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/update(
-														orderId=${order.id}, 
-														itemId=${item.id})}">
-							
-							<input type="hidden" name="_method" value="PATCH">
-							<input type="number" 
-								   name="quantity"
-								   th:value="${item.quantity}" 
-								   onkeydown="if(event.key == 'Enter') this.form.requestSubmit(); " />
-							
-						</form>
-					
-					</td>
-					<td th:text="${item.subTotal}"></td>
-					<td>
-						<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/delete(
-														orderId=${order.id}, 
-														itemId=${item.id})}">
-							
-							<input type="hidden" name="_method" value="DELETE">
-							<button type="submit">刪除</button>
-							
-						</form>
-					</td>
-				</tr>
-			</tbody>
-			
-		</table>
-		
-		<hr />
-		
-		<h2>加入商品明細</h2>
-		<form th:object="${orderItemForm}" th:action="@{/orders/{id}/items(id=${order.id})}" method="post">
-			商品編號: <input type="number" th:field="*{productId}" /><p />
-			購買數量: <input type="number" th:field="*{quantity}" /><p />
-			<button type="submit">加入明細</button>
-		</form>
-		
-		<hr />
-		
-		<h2>處理人員</h2>
-		<table th:unless="${#lists.isEmpty(order.staffs)}" border="1">
-			<thead>
-				<tr>
-					<th>人員編號</th>
-					<th>人員姓名</th>
-					<th>操作</th>
-				</tr>
-			</thead>
-			<tbody>
-				<tr th:each="staff : ${order.staffs}">
-					<td th:text="${staff.id}"></td>
-					<td th:text="${staff.name}"></td>
-					<td>
-						<form method="post" th:action="@{/orders/{orderId}/staffs/{staffId}(
-														orderId=${order.id}, 
-														staffId=${staff.id})}">
-							
-							<input type="hidden" name="_method" value="DELETE">
-							<button type="submit">解除指派</button>
-							
-						</form>
-					</td>
-				</tr>
-			</tbody>
-		</table>
-		
-		<hr />
-		
-		<h2>加入處理人員</h2>
-		
-		<form th:action="@{/orders/{id}/staffs(id=${order.id})}" method="post">
-			人員編號: <input type="number" name="staffId" /> 
-			<button type="submit">指派</button>
-		</form>
-		
-		<hr />
-		
-		<h2>結帳與發票</h2>
-		<form th:action="@{/orders/{id}/checkout(id=${order.id})}" th:object="${checkoutForm}" method="post">
-			
-			結帳金額: <span th:text="${order.total}"></span><p />
-			發票號碼: <input type="text" 
-						  th:field="*{invoiceNo}"
-						  maxlength="10"
-						  pattern="[A-Z]{2}[0-9]{8}" 
-						  placeholder="例如: GH00000010"
-						  required><p /> 
-			<button type="submit">結帳並開立發票</button>
-		</form>
-		
-		<a href="/orders">回首頁</a>
-		
-	</body>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>訂單詳細內容</title>
+	<link rel="stylesheet" th:href="@{/css/orders.css}">
+</head>
+<body>
+	<div class="container">
+		<div class="page-header">
+			<h1>訂單詳細內容</h1>
+			<a href="/orders" class="btn btn-secondary">回首頁</a>
+		</div>
+
+		<!-- 基本資訊卡片 -->
+		<section class="card">
+			<div class="info-grid">
+				<div class="info-item">
+					<span class="info-label">訂單編號</span>
+					<span class="info-value" th:text="${order.id}"></span>
+				</div>
+				<div class="info-item">
+					<span class="info-label">訂單狀態</span>
+					<span class="badge" th:text="${order.status}"></span>
+				</div>
+				<div class="info-item">
+					<span class="info-label">訂單總額</span>
+					<span class="info-value highlight" th:text="${order.total}"></span>
+				</div>
+				<div class="info-item">
+					<span class="info-label">發票號碼</span>
+					<span class="info-value" th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></span>
+				</div>
+			</div>
+		</section>
+
+		<!-- 商品明細卡片 -->
+		<section class="card">
+			<h2>商品明細</h2>
+			<p th:if="${#lists.isEmpty(order.items)}" class="empty-state">
+				尚未加入任何商品明細
+			</p>
+			<div class="table-wrapper" th:unless="${#lists.isEmpty(order.items)}">
+				<table>
+					<thead>
+						<tr>
+							<th>明細編號</th>
+							<th>商品名稱</th>
+							<th class="text-right">單價</th>
+							<th class="text-right">數量</th>
+							<th class="text-right">小計</th>
+							<th>操作</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="item : ${order.items}">
+							<td th:text="${item.id}"></td>
+							<td th:text="${item.productName}"></td>
+							<td class="text-right" th:text="${item.unitPrice}"></td>
+							<td class="text-right">
+								<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/update(
+																orderId=${order.id}, 
+																itemId=${item.id})}">
+									<input type="hidden" name="_method" value="PATCH">
+									<input type="number" 
+										   name="quantity"
+										   class="input-qty"
+										   th:value="${item.quantity}" 
+										   onkeydown="if(event.key == 'Enter') this.form.requestSubmit(); " />
+								</form>
+							</td>
+							<td class="text-right" th:text="${item.subTotal}"></td>
+							<td>
+								<form method="post" th:action="@{/orders/{orderId}/items/{itemId}/delete(
+																orderId=${order.id}, 
+																itemId=${item.id})}">
+									<input type="hidden" name="_method" value="DELETE">
+									<button type="submit" class="btn btn-danger btn-sm">刪除</button>
+								</form>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<p class="helper-text" th:unless="${#lists.isEmpty(order.items)}">* 修改數量後，請按 Enter 鍵儲存更新。</p>
+		</section>
+
+		<!-- 加入商品與指派人員雙欄區 -->
+		<div class="grid-2-col">
+			<!-- 加入商品明細 -->
+			<section class="card">
+				<h2>加入商品明細</h2>
+				<form th:object="${orderItemForm}" th:action="@{/orders/{id}/items(id=${order.id})}" method="post" class="form-inline">
+					<div class="form-group">
+						<label>商品編號</label>
+						<input type="number" th:field="*{productId}" placeholder="輸入商品編號" />
+					</div>
+					<div class="form-group">
+						<label>購買數量</label>
+						<input type="number" th:field="*{quantity}" placeholder="輸入數量" />
+					</div>
+					<button type="submit" class="btn btn-primary">加入明細</button>
+				</form>
+			</section>
+
+			<!-- 加入處理人員 -->
+			<section class="card">
+				<h2>加入處理人員</h2>
+				<form th:action="@{/orders/{id}/staffs(id=${order.id})}" method="post" class="form-inline">
+					<div class="form-group">
+						<label>人員編號</label>
+						<input type="number" name="staffId" placeholder="輸入人員編號" />
+					</div>
+					<button type="submit" class="btn btn-primary">指派</button>
+				</form>
+			</section>
+		</div>
+
+		<!-- 處理人員列表卡片 -->
+		<section class="card">
+			<h2>處理人員</h2>
+			<p th:if="${#lists.isEmpty(order.staffs)}" class="empty-state">
+				尚未指派處理人員
+			</p>
+			<div class="table-wrapper" th:unless="${#lists.isEmpty(order.staffs)}">
+				<table>
+					<thead>
+						<tr>
+							<th>人員編號</th>
+							<th>人員姓名</th>
+							<th>操作</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="staff : ${order.staffs}">
+							<td th:text="${staff.id}"></td>
+							<td th:text="${staff.name}"></td>
+							<td>
+								<form method="post" th:action="@{/orders/{orderId}/staffs/{staffId}(
+																orderId=${order.id}, 
+																staffId=${staff.id})}">
+									<input type="hidden" name="_method" value="DELETE">
+									<button type="submit" class="btn btn-danger btn-sm">解除指派</button>
+								</form>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- 結帳與發票卡片 -->
+		<section class="card">
+			<h2>結帳與發票</h2>
+			<form th:action="@{/orders/{id}/checkout(id=${order.id})}" th:object="${checkoutForm}" method="post" class="form-inline">
+				<div class="form-group">
+					<label>結帳金額</label>
+					<div class="checkout-total" th:text="${order.total}"></div>
+				</div>
+				<div class="form-group">
+					<label>發票號碼</label>
+					<input type="text" 
+						   th:field="*{invoiceNo}"
+						   maxlength="10"
+						   pattern="[A-Z]{2}[0-9]{8}" 
+						   placeholder="例如: GH00000010"
+						   required>
+				</div>
+				<button type="submit" class="btn btn-success">結帳並開立發票</button>
+			</form>
+		</section>
+	</div>
+</body>
 </html>
-
-
-
-
-
-
-
