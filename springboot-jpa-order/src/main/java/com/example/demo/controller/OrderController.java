@@ -16,6 +16,8 @@ import com.example.demo.dto.OrderItemForm;
 import com.example.demo.dto.QuantityForm;
 import com.example.demo.service.OrderService;
 
+import jakarta.validation.Valid;
+
 /**
 | 功能 | Spring 接收的方法 | 網址 | 隱藏欄位 |
 =========================================
