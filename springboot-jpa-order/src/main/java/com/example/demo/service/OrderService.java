@@ -126,6 +126,13 @@ public class OrderService {
 		
 	}
 	
+	// 解除指派
+	public void removeStaff(Integer orderId, Integer staffId) {
+		Order order = getOrder(orderId);
+		// 解除指派
+		order.getStaffs().removeIf(staff -> staff.getId().equals(staffId));
+	}
+	
 	// ---------- 以下是共用的小方法 ----------
 	
 	// 查出訂單, 找不到就停止
