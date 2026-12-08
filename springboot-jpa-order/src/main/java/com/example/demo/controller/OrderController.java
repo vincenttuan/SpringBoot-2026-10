@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -20,8 +21,8 @@ import com.example.demo.service.OrderService;
 | 詳細 | GET | /orders/{orderId} | 無 |
 | 建立空訂單 | POST | /orders | 無 |
 | 加入明細 | POST | /orders/{orderId}/items | 無 |
-| 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update | _method=PATCH |
 | 刪除明細 | DELETE | /orders/{orderId}/items/{itemId}/delete | _method=DELETE |
+| 修改數量 | PATCH | /orders/{orderId}/items/{itemId}/update | _method=PATCH |
 | 指派人員 | PUT | /orders/{orderId}/staffs | _method=PUT |
 | 解除指派 | DELETE | /orders/{orderId}/staffs/{staffId} | _method=DELETE |
 | 結帳 | POST | /orders/{orderId}/checkout | 無 |
@@ -106,6 +107,15 @@ public class OrderController {
 		
 	}
 	
+	// 刪除明細: /orders/{orderId}/items/{itemId}/delete
+	@DeleteMapping("/{orderId}/items/{itemId}/delete")
+	public String deleteItem(@PathVariable Integer orderId, @PathVariable Integer itemId) {
+		// 刪除明細
+		orderService.removeItem(orderId, itemId);
+		
+		// 刪除明細, 重新進入訂單詳細頁
+		return "redirect:/orders/" + orderId;
+	}
 }
 
 
