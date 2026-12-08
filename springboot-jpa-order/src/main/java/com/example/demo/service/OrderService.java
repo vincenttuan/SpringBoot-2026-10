@@ -104,6 +104,15 @@ public class OrderService {
 		
 	}
 	
+	// 刪除明細
+	public void removeItem(Integer orderId, Integer itemId) {
+		Order order = getOrder(orderId);
+		checkEditable(order);
+		
+		// 取得 OrderItem
+		OrderItem item = getItem(order, itemId);
+		order.removeItem(item); // 移除項目
+	}
 	
 	// ---------- 以下是共用的小方法 ----------
 	
