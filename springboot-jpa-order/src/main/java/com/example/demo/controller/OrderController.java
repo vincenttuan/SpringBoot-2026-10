@@ -126,7 +126,7 @@ public class OrderController {
 			QuantityForm quantityForm) {
 		
 		// 修改數量
-		orderService.updateQty(orderId, itemId, quantityForm.getQuantity());
+		orderService.updateQuantity(orderId, itemId, quantityForm.getQuantity());
 		
 		// 修改數量成功, 重新進入訂單詳細頁
 		return "redirect:/orders/" + orderId;
