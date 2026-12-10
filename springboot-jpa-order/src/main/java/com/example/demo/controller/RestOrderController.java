@@ -26,8 +26,8 @@ import com.example.demo.service.OrderService;
 查詢所有訂單	        GET	    /api/orders
 查詢一張訂單	        GET	    /api/orders/{orderId}
 加入明細	            POST	/api/orders/{orderId}/items
-修改明細數量	        PATCH	/api/orders/{orderId}/items/{itemId}
-刪除明細	            DELETE	/api/orders/{orderId}/items/{itemId}
+修改明細數量	        PATCH	/api/orders/{orderId}/items/{itemId}/update
+刪除明細	            DELETE	/api/orders/{orderId}/items/{itemId}/delete
 取消訂單               PATCH   /api/orders/{orderId}/cancel
 結帳、開立發票	        POST	/api/orders/{orderId}/checkout
 指派人員	            POST	/api/orders/{orderId}/staffs/{staffId}
@@ -72,8 +72,8 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("加入訂單明細成功", form));
 	}
 	
-	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}
-	@PatchMapping("/{orderId}/items/{itemId}")
+	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}/update
+	@PatchMapping("/{orderId}/items/{itemId}/update")
 	public ResponseEntity<ApiResponse<QuantityForm>> updateItemQuantity(
 			@PathVariable Integer orderId, @PathVariable Integer itemId, @RequestBody QuantityForm form) {
 		
@@ -83,7 +83,7 @@ public class RestOrderController {
 	}
 	
 	
-	// 6.刪除明細 DELETE /api/orders/{orderId}/items/{itemId}
+	// 6.刪除明細 DELETE /api/orders/{orderId}/items/{itemId}/delete
 	
 	
 	// 7.取消訂單 PATCH /api/orders/{orderId}/cancel
