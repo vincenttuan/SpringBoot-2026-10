@@ -90,8 +90,13 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("刪除訂單:{%d} 明細項目:{%d} 成功".formatted(orderId, itemId), null));
 	}
 	
-	
 	// 7.取消訂單 PATCH /api/orders/{orderId}/cancel
+	@PatchMapping("/{orderId}/cancel")
+	public ResponseEntity<ApiResponse<Void>> cencelOrder(@PathVariable Integer orderId) {
+		// 取消訂單
+		orderService.cancelOrder(orderId);
+		return ResponseEntity.ok(ApiResponse.success("取消訂單:{%d} 成功".formatted(orderId), null));
+	} 
 	
 	
 	// 8.結帳、開立發票 POST /api/orders/{orderId}/checkout
