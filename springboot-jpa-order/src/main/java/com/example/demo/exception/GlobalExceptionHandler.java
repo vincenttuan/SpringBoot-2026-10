@@ -16,9 +16,14 @@ import com.example.demo.dto.ApiResponse;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 	
-	@ExceptionHandler(NoSuchElementException.class)
+	@ExceptionHandler(value = {NoSuchElementException.class} )
 	public ResponseEntity<ApiResponse<Void>> handleNotFound(NoSuchElementException e) {
 		return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiResponse.error(e.getMessage()));
+	}
+	
+	@ExceptionHandler(value = {IllegalStateException.class} )
+	public ResponseEntity<ApiResponse<Void>> handleIllegalState(NoSuchElementException e) {
+		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.error(e.getMessage()));
 	}
 	
 	// 上傳資料錯誤
