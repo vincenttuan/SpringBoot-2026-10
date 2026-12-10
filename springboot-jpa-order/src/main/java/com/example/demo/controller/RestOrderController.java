@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.OrderDto;
 import com.example.demo.dto.OrderItemForm;
+import com.example.demo.dto.QuantityForm;
 import com.example.demo.service.OrderService;
 
 /**
@@ -70,8 +72,15 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("加入訂單明細成功", form));
 	}
 	
-	
 	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}
+	@PatchMapping("/{orderId}/items/{itemId}")
+	public ResponseEntity<ApiResponse<QuantityForm>> updateItemQuantity(
+			@PathVariable Integer orderId, @PathVariable Integer itemId, @RequestBody QuantityForm form) {
+		
+		orderService.updateQuantity(orderId, itemId, form.getQuantity());
+		
+		return ResponseEntity.ok(ApiResponse.success("加入訂單明細項目的數量修改成功", form));
+	}
 	
 	
 	// 6.刪除明細 DELETE /api/orders/{orderId}/items/{itemId}
