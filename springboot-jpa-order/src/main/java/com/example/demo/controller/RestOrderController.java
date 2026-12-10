@@ -35,11 +35,37 @@ public class RestOrderController {
 	@Autowired
 	private OrderService orderService;
 	
-	// 全部查詢
+	// 1.新增訂單 POST /api/orders
+	
+	
+	// 2.查詢所有訂單 GET /api/orders
 	@GetMapping
 	public ResponseEntity<ApiResponse<List<OrderDto>>> findAll() {
 		List<OrderDto> orders = orderService.findAll();
 		return ResponseEntity.ok(ApiResponse.success("查詢成功", orders));
 	}
+	
+	// 3.查詢一張訂單 GET /api/orders/{orderId}
+	
+	
+	// 4.加入明細 POST /api/orders/{orderId}/items
+	
+	
+	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}
+	
+	
+	// 6.刪除明細 DELETE /api/orders/{orderId}/items/{itemId}
+	
+	
+	// 7.取消訂單 PATCH /api/orders/{orderId}/cancel
+	
+	
+	// 8.結帳、開立發票 POST /api/orders/{orderId}/checkout
+	
+	
+	// 9.指派人員 POST /api/orders/{orderId}/staffs/{staffId}
+	
+	
+	// 10.解除指派 DELETE /api/orders/{orderId}/staffs/{staffId}
 	
 }
