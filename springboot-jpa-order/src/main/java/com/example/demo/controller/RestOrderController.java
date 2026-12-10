@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -43,7 +44,6 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("新增訂單成功", orderId));
 	}
 	
-	
 	// 2.查詢所有訂單 GET /api/orders
 	@GetMapping
 	public ResponseEntity<ApiResponse<List<OrderDto>>> findAll() {
@@ -52,9 +52,15 @@ public class RestOrderController {
 	}
 	
 	// 3.查詢一張訂單 GET /api/orders/{orderId}
+	@GetMapping("/{orderId}")
+	public ResponseEntity<ApiResponse<OrderDto>> findById(@PathVariable Integer orderId) {
+		OrderDto order = orderService.findById(orderId);
+		return ResponseEntity.ok(ApiResponse.success("查詢成功", order));
+	}
 	
 	
 	// 4.加入明細 POST /api/orders/{orderId}/items
+	
 	
 	
 	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}
