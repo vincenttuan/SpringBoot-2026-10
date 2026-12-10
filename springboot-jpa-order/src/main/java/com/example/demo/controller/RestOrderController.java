@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -32,7 +33,7 @@ import com.example.demo.service.OrderService;
 刪除明細	            DELETE	/api/orders/{orderId}/items/{itemId}/delete
 取消訂單               PATCH   /api/orders/{orderId}/cancel
 結帳、開立發票	        POST	/api/orders/{orderId}/checkout
-指派人員	            POST	/api/orders/{orderId}/staffs/{staffId}
+指派人員	            POST	/api/orders/{orderId}/staffs
 解除指派	            DELETE	/api/orders/{orderId}/staffs/{staffId}
 ==================================================================
 */
@@ -99,7 +100,6 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("取消訂單:{%d} 成功".formatted(orderId), null));
 	} 
 	
-	
 	// 8.結帳、開立發票 POST /api/orders/{orderId}/checkout
 	@PostMapping("/{orderId}/checkout")
 	public ResponseEntity<ApiResponse<Void>> checkout(@PathVariable Integer orderId, @RequestBody CheckoutForm form) {
@@ -108,10 +108,16 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("結帳訂單:{%d} 成功".formatted(orderId), null));
 	}
 	
-	
-	// 9.指派人員 POST /api/orders/{orderId}/staffs/{staffId}
+	// 9.指派人員 POST /api/orders/{orderId}/staffs
+	// 範例: /api/orders/9/staffs?staffId=98001
+	@PostMapping("/{orderId}/staffs")
+	public ResponseEntity<ApiResponse<Void>> addStaff(@PathVariable Integer orderId, @RequestParam Integer staffId) {
+		orderService.addStaff(orderId, staffId);
+		return ResponseEntity.ok(ApiResponse.success("訂單:{%d} 指派人員:{%d}成功".formatted(orderId, staffId), null));
+	}
 	
 	
 	// 10.解除指派 DELETE /api/orders/{orderId}/staffs/{staffId}
+	// 範例: /api/orders/9/staffs/98001
 	
 }
