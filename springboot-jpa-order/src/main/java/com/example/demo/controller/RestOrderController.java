@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -36,6 +37,11 @@ public class RestOrderController {
 	private OrderService orderService;
 	
 	// 1.新增訂單 POST /api/orders
+	@PostMapping
+	public ResponseEntity<ApiResponse<Integer>> createOrder() {
+		Integer orderId = orderService.createEmpty();
+		return ResponseEntity.ok(ApiResponse.success("新增訂單成功", orderId));
+	}
 	
 	
 	// 2.查詢所有訂單 GET /api/orders
