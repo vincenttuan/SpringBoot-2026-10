@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.ApiResponse;
+import com.example.demo.dto.CheckoutForm;
 import com.example.demo.dto.OrderDto;
 import com.example.demo.dto.OrderItemForm;
 import com.example.demo.dto.QuantityForm;
@@ -100,6 +101,12 @@ public class RestOrderController {
 	
 	
 	// 8.結帳、開立發票 POST /api/orders/{orderId}/checkout
+	@PostMapping("/{orderId}/checkout")
+	public ResponseEntity<ApiResponse<Void>> checkout(@PathVariable Integer orderId, @RequestBody CheckoutForm form) {
+		// 結帳、開立發票
+		orderService.checkout(orderId, form);
+		return ResponseEntity.ok(ApiResponse.success("結帳訂單:{%d} 成功".formatted(orderId), null));
+	}
 	
 	
 	// 9.指派人員 POST /api/orders/{orderId}/staffs/{staffId}
