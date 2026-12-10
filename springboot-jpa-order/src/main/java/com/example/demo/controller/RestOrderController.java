@@ -63,11 +63,11 @@ public class RestOrderController {
 	
 	// 4.加入明細 POST /api/orders/{orderId}/items
 	@PostMapping("/{orderId}/items")
-	public ResponseEntity<ApiResponse<Void>> addItem(@PathVariable Integer orderId, @RequestBody OrderItemForm form) {
+	public ResponseEntity<ApiResponse<OrderItemForm>> addItem(@PathVariable Integer orderId, @RequestBody OrderItemForm form) {
 		
 		orderService.addItem(orderId, form);
 		
-		return ResponseEntity.ok(ApiResponse.success("加入訂單明細成功", null));
+		return ResponseEntity.ok(ApiResponse.success("加入訂單明細成功", form));
 	}
 	
 	
