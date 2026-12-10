@@ -118,5 +118,10 @@ public class RestOrderController {
 	
 	// 10.解除指派 DELETE /api/orders/{orderId}/staffs/{staffId}
 	// 範例: /api/orders/9/staffs/98001
+	@DeleteMapping("/{orderId}/staffs/{staffId}")
+	public ResponseEntity<ApiResponse<Void>> removeStaff(@PathVariable Integer orderId, @PathVariable Integer staffId) {
+		orderService.removeStaff(orderId, staffId);
+		return ResponseEntity.ok(ApiResponse.success("訂單:{%d} 移除指派人員:{%d}成功".formatted(orderId, staffId), null));
+	}
 	
 }
