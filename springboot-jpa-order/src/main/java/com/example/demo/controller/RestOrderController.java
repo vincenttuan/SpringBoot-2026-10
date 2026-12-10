@@ -7,11 +7,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.dto.ApiResponse;
 import com.example.demo.dto.OrderDto;
+import com.example.demo.dto.OrderItemForm;
 import com.example.demo.service.OrderService;
 
 /**
@@ -48,19 +51,24 @@ public class RestOrderController {
 	@GetMapping
 	public ResponseEntity<ApiResponse<List<OrderDto>>> findAll() {
 		List<OrderDto> orders = orderService.findAll();
-		return ResponseEntity.ok(ApiResponse.success("查詢成功", orders));
+		return ResponseEntity.ok(ApiResponse.success("查詢多筆成功", orders));
 	}
 	
 	// 3.查詢一張訂單 GET /api/orders/{orderId}
 	@GetMapping("/{orderId}")
 	public ResponseEntity<ApiResponse<OrderDto>> findById(@PathVariable Integer orderId) {
 		OrderDto order = orderService.findById(orderId);
-		return ResponseEntity.ok(ApiResponse.success("查詢成功", order));
+		return ResponseEntity.ok(ApiResponse.success("查詢單筆成功", order));
 	}
 	
-	
 	// 4.加入明細 POST /api/orders/{orderId}/items
-	
+	@PostMapping("/{orderId}/items")
+	public ResponseEntity<ApiResponse<Void>> addItem(@PathVariable Integer orderId, @RequestBody OrderItemForm form) {
+		
+		orderService.addItem(orderId, form);
+		
+		return ResponseEntity.ok(ApiResponse.success("加入訂單明細成功", null));
+	}
 	
 	
 	// 5.修改明細數量 PATCH /api/orders/{orderId}/items/{itemId}
