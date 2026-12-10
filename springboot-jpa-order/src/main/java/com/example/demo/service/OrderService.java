@@ -132,6 +132,15 @@ public class OrderService {
 		order.getStaffs().removeIf(staff -> staff.getId().equals(staffId));
 	}
 	
+	// 取消訂單, 改變訂單狀態
+	public void cancelOrder(Integer orderId) {
+		Order order = getOrder(orderId);
+		if(order.getStatus() == OrderStatus.CANCELLED) {
+			throw new IllegalStateException("此筆訂單已經取消");
+		}
+		order.setStatus(OrderStatus.CANCELLED); // 改變訂單狀態
+	}
+	
 	// ---------- 以下是共用的小方法 ----------
 	
 	// 查出訂單, 找不到就停止
