@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
 	}
 	
 	@ExceptionHandler(value = {IllegalStateException.class} )
-	public ResponseEntity<ApiResponse<Void>> handleIllegalState(NoSuchElementException e) {
+	public ResponseEntity<ApiResponse<Void>> handleIllegalState(IllegalStateException e) {
 		return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(ApiResponse.error(e.getMessage()));
 	}
 	
