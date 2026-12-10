@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -82,8 +83,12 @@ public class RestOrderController {
 		return ResponseEntity.ok(ApiResponse.success("加入訂單明細項目的數量修改成功", form));
 	}
 	
-	
 	// 6.刪除明細 DELETE /api/orders/{orderId}/items/{itemId}/delete
+	@DeleteMapping("/{orderId}/items/{itemId}/delete")
+	public ResponseEntity<ApiResponse<Void>> removeItem(@PathVariable Integer orderId, @PathVariable Integer itemId) {
+		orderService.removeItem(orderId, itemId);
+		return ResponseEntity.ok(ApiResponse.success("刪除訂單:{%d} 明細項目:{%d} 成功".formatted(orderId, itemId), null));
+	}
 	
 	
 	// 7.取消訂單 PATCH /api/orders/{orderId}/cancel
