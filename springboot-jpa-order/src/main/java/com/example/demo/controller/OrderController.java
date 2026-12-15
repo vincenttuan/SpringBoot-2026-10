@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import java.security.Principal;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -72,8 +74,11 @@ public class OrderController {
 	
 	// 新增訂單主檔(建立空訂單)
 	@PostMapping
-	public String create() {
-		Integer orderId = orderService.createEmpty();
+	public String create(Principal principal) {
+		// Principal 裡面含有登入資訊
+		String username = principal.getName();
+		
+		Integer orderId = orderService.createEmpty(username);
 		
 		// 建立成功, 進入訂單詳細頁
 		return "redirect:/orders/" + orderId;

@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import java.security.Principal;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,8 +48,11 @@ public class RestOrderController {
 	
 	// 1.新增訂單 POST /api/orders
 	@PostMapping
-	public ResponseEntity<ApiResponse<Integer>> createOrder() {
-		Integer orderId = orderService.createEmpty();
+	public ResponseEntity<ApiResponse<Integer>> createOrder(Principal principal) {
+		// Principal 裡面含有登入資訊
+		String username = principal.getName();
+		
+		Integer orderId = orderService.createEmpty(username);
 		return ResponseEntity.ok(ApiResponse.success("新增訂單成功", orderId));
 	}
 	
