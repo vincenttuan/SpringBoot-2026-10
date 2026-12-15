@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,10 +17,12 @@ import com.example.demo.model.OrderItem;
 import com.example.demo.model.OrderStatus;
 import com.example.demo.model.Product;
 import com.example.demo.model.Staff;
+import com.example.demo.model.User;
 import com.example.demo.repository.InvoiceRepository;
 import com.example.demo.repository.OrderRepository;
 import com.example.demo.repository.ProductRepository;
 import com.example.demo.repository.StaffRepository;
+import com.example.demo.repository.UserRepository;
 
 @Service
 @Transactional // 所有方法都會加入 @Transactional
@@ -37,11 +40,17 @@ public class OrderService {
 	@Autowired
 	private InvoiceRepository invoiceRepository;
 	
+	@Autowired
+	private UserRepository userRepository;
+	
 	// 建立空訂單(空訂單 = 沒有明細), 回傳訂單編號
-	public Integer createEmpty() {
-		Order order = new Order();
-		//orderRepository.save(order);
-		//return order.getId();
+	public Integer createEmpty(String username) {
+		// 取得 User 資料
+		User user = userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("帳號不存在"));
+		
+		Order order = new Order(); // 建立訂單
+		order.setUser(user); // 設定使用者
+		
 		Order savedOrder = orderRepository.save(order);
 		return savedOrder.getId();
 	}
