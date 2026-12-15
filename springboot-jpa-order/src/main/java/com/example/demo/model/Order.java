@@ -17,6 +17,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -63,6 +64,15 @@ public class Order {
 	// 一張訂單最多打一張發票, 尚未結帳時 invoice 是 null
 	@OneToOne(mappedBy = "order")
 	private Invoice invoice;
+	
+	// 多筆訂單可以對應一個使用者
+	@ManyToOne
+	@JoinTable(
+		name = "user_order", 
+		joinColumns = @JoinColumn(name = "order_id", nullable = false, unique = true),
+		inverseJoinColumns = @JoinColumn(name = "user_id", nullable = false)
+	)
+	private User user;
 	
 	// 新增 item 雙向同步
 	public void addItem(OrderItem orderItem) {
