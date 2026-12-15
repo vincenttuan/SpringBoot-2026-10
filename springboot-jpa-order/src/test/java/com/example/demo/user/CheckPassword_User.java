@@ -23,7 +23,7 @@ public class CheckPassword_User {
 		String username = "alice";
 		String password = "1111";
 		
-		// 1.查詢 [使用者] 帳號
+		// 1.查詢 [使用者] 帳號資訊
 		User user = userRepository.findByUsername(username).get();
 		
 		// 2.取得 [使用者] 密碼的雜湊值
