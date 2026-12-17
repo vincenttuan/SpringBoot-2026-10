@@ -295,10 +295,17 @@ public class OrderService {
 		
 		String invoiceNo = order.getInvoice() == null ? null : order.getInvoice().getInvoiceNo();
 		
+		// 取得訂單的所有權人
+		User owner = order.getUser();
+		
+		// 取得訂單所有權人的名稱
+		String ownerUsername = owner == null ? null : owner.getUsername();
+		
 		return new OrderDto(order.getId(), 
 				order.getStatus(), 
 				total, 
 				invoiceNo, 
+				ownerUsername,
 				items, 
 				staffs);
 	}

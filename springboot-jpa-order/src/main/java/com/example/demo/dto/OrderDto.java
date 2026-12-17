@@ -15,6 +15,7 @@ import lombok.Data;
     "status": "PAID",
     "total": 600,
     "invoiceNo": "CH00000001",
+    "ownerUsername": "alice",
     "items": [
       {
         "id": 6,
@@ -54,6 +55,10 @@ public class OrderDto {
 	private OrderStatus status;
 	private Long total;
 	private String invoiceNo;
+	
+	// 訂單擁有者帳號
+	private String ownerUsername;
+	
 	private List<ItemDto> items;
 	private List<StaffDto> staffs;
 	
