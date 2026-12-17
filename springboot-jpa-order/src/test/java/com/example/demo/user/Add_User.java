@@ -27,6 +27,8 @@ public class Add_User {
 		createUser("admin", "1234", "ADMIN");
 		createUser("alice", "1111", "USER");
 		createUser("bob",   "2222", "USER");
+		
+		createUser("jason", "3333", "USER");
 	}
 	
 	private void createUser(String username, String password, String role) {
