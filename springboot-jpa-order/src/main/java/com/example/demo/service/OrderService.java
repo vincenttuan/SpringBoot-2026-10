@@ -63,6 +63,14 @@ public class OrderService {
 		return authentication;
 	}
 	
+	// 是否是 ROLE_ADMIN 的角色
+	private boolean isAdmin(Authentication authentication) {
+		return authentication.getAuthorities().stream()
+							 .anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+		
+	}
+	
+	
 	// 建立空訂單(空訂單 = 沒有明細), 回傳訂單編號
 	public Integer createEmpty(String username) {
 		// 取得 User 資料
