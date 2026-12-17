@@ -86,7 +86,20 @@ public class OrderService {
 	// 查詢全部訂單, 每一筆訂單都要轉成 OrderDto
 	@Transactional(readOnly = true)
 	public List<OrderDto> findAll() {
-		return orderRepository.findAllWithItems().stream().map(this::toOrderDto).toList();
+		//return orderRepository.findAllWithItems().stream().map(this::toOrderDto).toList();
+		
+		// 取得當下認證資料
+		Authentication authentication = getCurrentAuthentication();
+		
+		// 判斷是否是 ADMIN
+		if(isAdmin(authentication)) {
+			return orderRepository.findAllWithItems().stream().map(this::toOrderDto).toList();
+		}
+		
+		// 一般使用者
+		String username = authentication.getName();
+		return orderRepository.findAllByUsernameWithItems(username).stream().map(this::toOrderDto).toList();
+		
 	}
 	
 	@Transactional(readOnly = true)
