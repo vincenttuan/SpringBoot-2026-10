@@ -52,6 +52,7 @@ public class OrderController {
 	@GetMapping
 	public String list(Model model, Principal principal) {
 		model.addAttribute("orders", orderService.findAll());
+		model.addAttribute("username", principal.getName());
 		return "list";
 	}
 	
