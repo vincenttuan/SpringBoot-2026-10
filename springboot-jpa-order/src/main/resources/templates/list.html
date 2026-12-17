@@ -32,7 +32,7 @@
 				<!-- 逐筆取出 orders, 每一筆叫做 order -->
 				<tr th:each="order : ${orders}">
 					<td th:text="${order.id}"></td>
-					<td th:text="${order.ownerUsername}"></td>
+					<td th:text="${order.ownerUsername == null ? '未指定' : order.ownerUsername}"></td>
 					<td th:text="${order.status}"></td>
 					<td th:text="${order.total}"></td>
 					<td th:text="${order.invoiceNo == null ? '尚未開立' : order.invoiceNo}"></td>
