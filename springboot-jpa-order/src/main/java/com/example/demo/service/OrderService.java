@@ -195,8 +195,31 @@ public class OrderService {
 	
 	// 查出訂單, 找不到就停止
 	private Order getOrder(Integer orderId) {
-		return orderRepository.findByIdWithItems(orderId)
-							  .orElseThrow(() -> new NoSuchElementException("查無訂單"));
+		//return orderRepository.findByIdWithItems(orderId)
+		//					  .orElseThrow(() -> new NoSuchElementException("查無訂單"));
+		
+		// 1.取得認證資料
+		Authentication authentication = getCurrentAuthentication();
+		
+		// 2.查詢訂單
+		Order order = orderRepository.findByIdWithItems(orderId).orElseThrow(() -> new NoSuchElementException("查無訂單"));
+		
+		// 3.管理員可以取得任何訂單
+		if(isAdmin(authentication)) {
+			return order;
+		}
+		
+		// 4.一般使用者: 只能取自己的訂單
+		User owner = order.getUser();
+		
+		// 5. 判斷 owner 的 username 是否與 authentication.getName() 一樣
+		//    判斷 訂單的使用者 是否與 登入的使用者 一樣
+		
+		if(owner == null || !authentication.getName().equals(owner.getUsername())) {
+			throw new RuntimeException("你沒有權限存取此訂單");
+		}
+		
+		return order;
 	}
 	
 	// 在指定訂單中找明細
