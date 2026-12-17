@@ -76,7 +76,7 @@ public class OrderService {
 		// username 是否就是合法的 ?
 		Authentication authentication = getCurrentAuthentication();
 		
-		// username 使否與登入帳號一致
+		// username 是否與登入帳號一致
 		if(!authentication.getName().equals(username)) {
 			throw new RuntimeException("只能以自己的帳號建立訂單");
 		}
