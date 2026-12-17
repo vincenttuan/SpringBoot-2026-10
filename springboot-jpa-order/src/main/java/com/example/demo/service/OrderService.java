@@ -1,9 +1,13 @@
 package com.example.demo.service;
 
+import java.nio.file.AccessDeniedException;
+import java.security.Principal;
 import java.util.List;
 import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,6 +46,22 @@ public class OrderService {
 	
 	@Autowired
 	private UserRepository userRepository;
+	
+	// 取得登入資料
+	private Authentication getCurrentAuthentication() {
+		
+		// 跟 springsecurity 要資料
+		// SecurityContextHolder: 安全上下文持有者
+		// getAuthentication(): 取得認證物件(帳號, 角色 ...)
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		
+		// 判斷是否有認證物件
+		if(authentication == null || !authentication.isAuthenticated()) {
+			throw new RuntimeException("請先登入");
+		}
+		
+		return authentication;
+	}
 	
 	// 建立空訂單(空訂單 = 沒有明細), 回傳訂單編號
 	public Integer createEmpty(String username) {

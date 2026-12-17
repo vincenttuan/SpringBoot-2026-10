@@ -50,7 +50,7 @@ public class OrderController {
 	
 	// 訂單列表
 	@GetMapping
-	public String list(Model model) {
+	public String list(Model model, Principal principal) {
 		model.addAttribute("orders", orderService.findAll());
 		return "list";
 	}
