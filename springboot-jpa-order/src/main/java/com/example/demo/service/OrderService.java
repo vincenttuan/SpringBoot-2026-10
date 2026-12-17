@@ -73,6 +73,14 @@ public class OrderService {
 	
 	// 建立空訂單(空訂單 = 沒有明細), 回傳訂單編號
 	public Integer createEmpty(String username) {
+		// username 是否就是合法的 ?
+		Authentication authentication = getCurrentAuthentication();
+		
+		// username 使否與登入帳號一致
+		if(!authentication.getName().equals(username)) {
+			throw new RuntimeException("只能以自己的帳號建立訂單");
+		}
+		
 		// 取得 User 資料
 		User user = userRepository.findByUsername(username).orElseThrow(() -> new UsernameNotFoundException("帳號不存在"));
 		
