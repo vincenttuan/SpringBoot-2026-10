@@ -13,4 +13,7 @@ public class LoginController {
 		return "login";
 	}
 	
+	// 不需要寫 post login
+	// login 驗證是由 SpringSecurity 來處理
+	
 }
