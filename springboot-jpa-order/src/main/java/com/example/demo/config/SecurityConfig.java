@@ -6,6 +6,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import com.example.demo.filter.CaptchaFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -35,6 +38,10 @@ public class SecurityConfig {
 					.logoutSuccessUrl("/login?logout")
 					.permitAll()
 			);
+		
+		// 驗證檢核碼的 filter, 要在 Spring Security 驗證帳號與密碼之前
+		http.addFilterBefore(new CaptchaFilter(), UsernamePasswordAuthenticationFilter.class);
+		
 		
 		return http.build();
 		
