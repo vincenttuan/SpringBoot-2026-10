@@ -18,8 +18,8 @@
 		<form th:action="@{/login}" method="post">
 			帳號: <input type="text" id="username" name="username" placeholder="請輸入帳號" required /><p />
 			密碼: <input type="password" id="password" name="password" placeholder="請輸入密碼" required /><p />
-			檢核: <input type="text" id="captcha" name="captcha" /> 
-				  <img th:src="@{/captcha}" width="160" height="60" /> 
+			檢核: <input type="text" id="captcha" name="captcha" /> <p />
+				 <img th:src="@{/captcha}" width="160" height="60" /><p /> 
 			<button type="submit">登入</button>
 		</form>
 		
