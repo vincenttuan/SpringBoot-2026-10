@@ -19,7 +19,9 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		
-		http.authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+		http.authorizeHttpRequests(auth -> 
+				auth.requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
+					.anyRequest().authenticated())
 			.formLogin(form -> form.defaultSuccessUrl("/orders", true).permitAll())
 			.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
 		
