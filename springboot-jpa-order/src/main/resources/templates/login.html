@@ -11,9 +11,15 @@
 			登入失敗, 請確認帳號與密碼
 		</div>
 		
+		<div th:if="${param.captchaError}">
+			驗證碼錯誤
+		</div>
+		
 		<div th:if="${param.logout}">
 			你已成功登出
 		</div>
+		
+		<p />
 		
 		<form th:action="@{/login}" method="post">
 			帳號: <input type="text" id="username" name="username" placeholder="請輸入帳號" required /><p />

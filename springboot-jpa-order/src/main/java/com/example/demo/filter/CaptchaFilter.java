@@ -35,8 +35,6 @@ public class CaptchaFilter extends OncePerRequestFilter {
         HttpSession session = request.getSession(false);
 
         // 3. 取得伺服器保存的正確答案。
-
-
         String expectedCode = session == null
                 ? null
                 : (String) session.getAttribute(
