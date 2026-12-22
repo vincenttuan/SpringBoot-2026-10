@@ -1,0 +1,402 @@
+/* =========================================================
+   🎄 耶誕節慶主題樣式表 (css/xms.css)
+   設計原則：零修改 HTML 結構，純標籤與屬性選擇器精準控制
+   ========================================================= */
+
+:root {
+    --xms-red: #b91c1c;          /* 聖誕紅 */
+    --xms-red-dark: #7f1d1d;     /* 深酒紅 */
+    --xms-green: #14532d;        /* 聖誕松針綠 */
+    --xms-green-light: #166534;  /* 亮森林綠 */
+    --xms-gold: #d97706;         /* 節慶暖金 */
+    --xms-gold-light: #fef3c7;   /* 淡香檳金 */
+    --xms-cream: #fffdf9;        /* 暖雪白卡片底色 */
+    --xms-bg: #f3f7f4;           /* 淡松綠雪地背景 */
+    --xms-text: #1f2937;         /* 深炭灰內文 */
+    --xms-border: #d1fae5;       /* 柔和綠框線 */
+}
+
+/* 全域重置與雪花點綴背景 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    color: var(--xms-text);
+    background-color: var(--xms-bg);
+    background-image: 
+        radial-gradient(circle at 15% 20%, rgba(185, 28, 28, 0.06) 0%, transparent 25%),
+        radial-gradient(circle at 85% 15%, rgba(20, 83, 45, 0.07) 0%, transparent 30%),
+        radial-gradient(#cbd5e1 1.2px, transparent 1.2px),
+        radial-gradient(#e2e8f0 1px, #f3f7f4 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 20px 20px;
+    background-position: 0 0, 0 0, 0 0, 10px 10px;
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 36px 40px;
+    background-color: var(--xms-cream);
+    border-radius: 20px;
+    border-top: 8px solid var(--xms-red);
+    border-bottom: 8px solid var(--xms-green);
+    box-shadow: 0 15px 35px rgba(20, 83, 45, 0.12), 0 5px 15px rgba(185, 28, 28, 0.08);
+    line-height: 1.7;
+    position: relative;
+}
+
+/* 頂部節慶裝飾條紋（紅綠金糖果拐杖風） */
+body::before {
+    content: "";
+    display: block;
+    height: 6px;
+    margin: -36px -40px 28px -40px;
+    border-radius: 12px 12px 0 0;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--xms-red),
+        var(--xms-red) 14px,
+        #ffffff 14px,
+        #ffffff 28px,
+        var(--xms-green) 28px,
+        var(--xms-green) 42px,
+        var(--xms-gold) 42px,
+        var(--xms-gold) 56px
+    );
+}
+
+/* 主標題設計 */
+h1 {
+    color: var(--xms-red);
+    font-size: 2rem;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px dashed var(--xms-gold);
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 0px rgba(217, 119, 6, 0.2);
+}
+
+h1::before {
+    content: "🎄 ";
+}
+
+h1::after {
+    content: " 🎅";
+}
+
+/* 次標題設計 */
+h2 {
+    color: var(--xms-green);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    padding-left: 12px;
+    border-left: 5px solid var(--xms-red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h2::before {
+    content: "✨";
+    font-size: 1.1rem;
+}
+
+/* 聖誕裝飾分隔線 */
+hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, var(--xms-gold), var(--xms-red), var(--xms-gold), transparent);
+    margin: 28px 0;
+    position: relative;
+    overflow: visible;
+}
+
+hr::after {
+    content: "❄";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--xms-cream);
+    color: var(--xms-gold);
+    padding: 0 12px;
+    font-size: 14px;
+}
+
+/* 段落資訊卡片化（針對訂單基本資料段落） */
+body > p {
+    margin: 8px 0;
+    padding: 8px 14px;
+    background-color: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid var(--xms-green-light);
+    font-size: 0.98rem;
+}
+
+/* 排除 HTML 中用來換行的空 <p /> 標籤影響版面 */
+body > p:empty,
+form > p:empty {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 6px 0;
+}
+
+/* 強調欄位數值 */
+p > span {
+    font-weight: 700;
+    color: var(--xms-red-dark);
+    margin-left: 6px;
+}
+
+/* =========================================================
+   表單與輸入框設計
+   ========================================================= */
+
+/* 獨立區塊表單（如新增明細、指派人員、結帳、登入） */
+body > form {
+    background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%);
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.08);
+}
+
+/* 針對清單頁「登出」表單做輕量化右上角或行內呈現 */
+body > form[action*="logout"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 8px 0 16px 0;
+    display: inline-block;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    padding: 9px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--xms-text);
+    background-color: #ffffff;
+    transition: all 0.25s ease;
+    margin: 4px 8px 4px 4px;
+    width: 220px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--xms-gold);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+}
+
+/* 表格內的數量輸入框縮小寬度 */
+td input[type="number"] {
+    width: 76px;
+    text-align: center;
+    padding: 6px 8px;
+    margin: 0;
+    border-color: var(--xms-green-light);
+}
+
+/* =========================================================
+   按鈕設計（聖誕綠主按鈕 & 聖誕紅危險/刪除按鈕）
+   ========================================================= */
+
+button {
+    background: linear-gradient(135deg, var(--xms-green-light) 0%, var(--xms-green) 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 3px 6px rgba(20, 83, 45, 0.25);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #15803d 0%, var(--xms-green-light) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(20, 83, 45, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* 精準鎖定 DELETE 刪除 / 解除指派按鈕，改為聖誕紅 */
+input[type="hidden"][value="DELETE"] + button,
+form[action*="logout"] button {
+    background: linear-gradient(135deg, #dc2626 0%, var(--xms-red) 100%);
+    box-shadow: 0 3px 6px rgba(185, 28, 28, 0.25);
+    padding: 6px 14px;
+    font-size: 0.88rem;
+}
+
+input[type="hidden"][value="DELETE"] + button:hover,
+form[action*="logout"] button:hover {
+    background: linear-gradient(135deg, var(--xms-red) 0%, var(--xms-red-dark) 100%);
+    box-shadow: 0 5px 12px rgba(185, 28, 28, 0.35);
+}
+
+/* 結帳並開立發票按鈕（暖金節慶限定色） */
+form[action*="checkout"] button {
+    background: linear-gradient(135deg, #f59e0b 0%, var(--xms-gold) 100%);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 11px 24px;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+}
+
+form[action*="checkout"] button::before {
+    content: "🎁 ";
+}
+
+form[action*="checkout"] button:hover {
+    background: linear-gradient(135deg, var(--xms-gold) 0%, #b45309 100%);
+}
+
+/* =========================================================
+   表格美化設計（覆蓋原生 border="1"）
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 16px 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+thead {
+    background: linear-gradient(90deg, var(--xms-green) 0%, var(--xms-green-light) 100%);
+    color: #ffffff;
+}
+
+th {
+    padding: 13px 14px;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border: none;
+    border-bottom: 3px solid var(--xms-gold);
+}
+
+td {
+    padding: 12px 14px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid #ecfdf5;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f0fdf4;
+}
+
+tbody tr:hover {
+    background-color: var(--xms-gold-light);
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 表格內嵌表單歸零，避免撐開儲存格 */
+td form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: inline-block;
+}
+
+/* =========================================================
+   超連結與導覽按鈕（查看細目、回首頁）
+   ========================================================= */
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--xms-red);
+    font-weight: 600;
+    padding: 7px 16px;
+    border: 1.5px solid var(--xms-red);
+    border-radius: 8px;
+    background-color: #fff1f2;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+a:hover {
+    background-color: var(--xms-red);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(185, 28, 28, 0.25);
+}
+
+/* 表格內的「查看細目」連結精簡化 */
+td a {
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 0.88rem;
+}
+
+/* 驗證碼圖片微調（支援登入頁 img） */
+img {
+    vertical-align: middle;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    margin-left: 6px;
+}
+
+/* =========================================================
+   響應式設計 (手機版適配)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    body {
+        margin: 12px;
+        padding: 24px 18px;
+    }
+
+    body::before {
+        margin: -24px -18px 20px -18px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"] {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
