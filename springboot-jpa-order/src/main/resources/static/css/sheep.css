@@ -1,0 +1,415 @@
+/* =========================================================
+   🐏 2027 丁未羊年新春主題樣式表 (css/sheep.css)
+   設計意象：三陽開泰、洋洋得意、紅金剪紙與暖羊絨白質感
+   設計原則：零修改 HTML 結構，純標籤與屬性選擇器精準控制
+   ========================================================= */
+
+:root {
+    --sheep-red: #c81e1e;           /* 吉祥朱砂紅 */
+    --sheep-red-deep: #881337;      /* 宮廷絳紅 */
+    --sheep-gold: #d97706;          /* 富貴赤金 */
+    --sheep-gold-bright: #f59e0b;   /* 耀眼金箔 */
+    --sheep-gold-soft: #fef3c7;     /* 暖陽香檳金 */
+    --sheep-wool: #fffdfa;          /* 暖羊絨乳白（主卡片底色） */
+    --sheep-bg: #fdf6ec;            /* 宣紙米黃背景 */
+    --sheep-text: #292524;          /* 墨韻深褐內文 */
+    --sheep-border: #fde68a;        /* 金絲邊框 */
+}
+
+/* 全域重置 */
+* {
+    box-sizing: border-box;
+}
+
+/* 背景採用宣紙底色搭配吉祥金紅光暈與銅錢/祥雲幾何暗紋 */
+body {
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", serif, sans-serif;
+    color: var(--sheep-text);
+    background-color: var(--sheep-bg);
+    background-image: 
+        radial-gradient(circle at 12% 18%, rgba(200, 30, 30, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 88% 82%, rgba(217, 119, 6, 0.09) 0%, transparent 32%),
+        radial-gradient(#f59e0b 0.9px, transparent 0.9px),
+        radial-gradient(#dc2626 0.7px, var(--sheep-bg) 0.7px);
+    background-size: 100% 100%, 100% 100%, 48px 48px, 24px 24px;
+    background-position: 0 0, 0 0, 0 0, 12px 12px;
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 36px 42px;
+    background-color: var(--sheep-wool);
+    border-radius: 24px;
+    border: 2px solid var(--sheep-border);
+    border-top: 8px solid var(--sheep-red);
+    border-bottom: 8px solid var(--sheep-red);
+    box-shadow: 0 18px 40px rgba(136, 19, 55, 0.12), 0 6px 16px rgba(217, 119, 6, 0.1);
+    line-height: 1.75;
+    position: relative;
+}
+
+/* 頂部新春祥雲金紅錦緞裝飾邊條 */
+body::before {
+    content: "";
+    display: block;
+    height: 8px;
+    margin: -36px -42px 28px -42px;
+    border-radius: 14px 14px 0 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--sheep-red),
+        var(--sheep-red) 16px,
+        var(--sheep-gold-bright) 16px,
+        var(--sheep-gold-bright) 24px,
+        var(--sheep-red-deep) 24px,
+        var(--sheep-red-deep) 40px,
+        #fffbeb 40px,
+        #fffbeb 48px
+    );
+}
+
+/* 主標題設計：搭配 2027 吉祥羊與新春燈籠 */
+h1 {
+    color: var(--sheep-red);
+    font-size: 2.05rem;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px double var(--sheep-gold);
+    letter-spacing: 3px;
+    text-shadow: 1px 1px 0px rgba(245, 158, 11, 0.35);
+}
+
+h1::before {
+    content: "🏮 ";
+}
+
+h1::after {
+    content: " 🐏";
+}
+
+/* 次標題設計：紅金印章風格 */
+h2 {
+    color: var(--sheep-red-deep);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-top: 28px;
+    margin-bottom: 14px;
+    padding: 4px 14px;
+    border-left: 6px solid var(--sheep-gold-bright);
+    background: linear-gradient(90deg, var(--sheep-gold-soft) 0%, transparent 100%);
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h2::before {
+    content: "🧧";
+    font-size: 1.15rem;
+}
+
+/* 新春祥雲雙線分隔線 */
+hr {
+    border: 0;
+    height: 2px;
+    background-image: linear-gradient(to right, transparent, var(--sheep-gold), var(--sheep-red), var(--sheep-gold), transparent);
+    margin: 30px 0;
+    position: relative;
+    overflow: visible;
+}
+
+hr::after {
+    content: "☁ 2027 羊年大吉 ☁";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--sheep-wool);
+    color: var(--sheep-red);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 2px 14px;
+    border: 1px solid var(--sheep-gold);
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* 段落資訊卡片化（暖羊絨柔邊設計） */
+body > p {
+    margin: 9px 0;
+    padding: 9px 16px;
+    background-color: #fffbf2;
+    border-radius: 12px;
+    border: 1px solid #fef3c7;
+    border-left: 4px solid var(--sheep-red);
+    font-size: 0.98rem;
+}
+
+/* 排除 HTML 中用來換行的空 <p /> 標籤影響版面 */
+body > p:empty,
+form > p:empty {
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 6px 0;
+}
+
+/* 強調欄位數值 */
+p > span {
+    font-weight: 700;
+    color: var(--sheep-red);
+    margin-left: 6px;
+}
+
+/* =========================================================
+   表單與輸入框設計
+   ========================================================= */
+
+/* 獨立區塊表單（如新增明細、指派人員、結帳、登入） */
+body > form {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+    border: 1.5px solid #fcd34d;
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.1);
+}
+
+/* 針對清單頁「登出」表單做輕量化行內呈現 */
+body > form[action*="logout"] {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 8px 0 16px 0;
+    display: inline-block;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+    padding: 9px 14px;
+    border: 1.5px solid #e7e5e4;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--sheep-text);
+    background-color: #ffffff;
+    transition: all 0.25s ease;
+    margin: 4px 8px 4px 4px;
+    width: 220px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--sheep-red);
+    box-shadow: 0 0 0 3px rgba(200, 30, 30, 0.16);
+}
+
+/* 表格內的數量輸入框縮小寬度 */
+td input[type="number"] {
+    width: 76px;
+    text-align: center;
+    padding: 6px 8px;
+    margin: 0;
+    border-color: #fcd34d;
+}
+
+/* =========================================================
+   按鈕設計（新春吉祥紅主按鈕 & 富貴金箔結帳按鈕）
+   ========================================================= */
+
+button {
+    background: linear-gradient(135deg, #dc2626 0%, var(--sheep-red) 100%);
+    color: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 9px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 8px rgba(200, 30, 30, 0.28);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+button:hover {
+    background: linear-gradient(135deg, var(--sheep-red) 0%, var(--sheep-red-deep) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(200, 30, 30, 0.38);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* 精準鎖定 DELETE 刪除 / 解除指派 / 登出按鈕，改為低調雅緻的絳紫灰紅 */
+input[type="hidden"][value="DELETE"] + button,
+form[action*="logout"] button {
+    background: linear-gradient(135deg, #78716c 0%, #57534e 100%);
+    border-color: #a8a29e;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(87, 83, 78, 0.25);
+    padding: 6px 14px;
+    font-size: 0.88rem;
+}
+
+input[type="hidden"][value="DELETE"] + button:hover,
+form[action*="logout"] button:hover {
+    background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+    border-color: #fca5a5;
+}
+
+/* 結帳並開立發票按鈕（招財進寶富貴金限定色） */
+form[action*="checkout"] button {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #451a03;
+    border: 1.5px solid #b45309;
+    font-weight: 800;
+    padding: 11px 26px;
+    font-size: 1.02rem;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+}
+
+form[action*="checkout"] button::before {
+    content: "🪙 ";
+}
+
+form[action*="checkout"] button:hover {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+}
+
+/* =========================================================
+   表格美化設計（紅金宮廷窗櫺風）
+   ========================================================= */
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 16px 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 16px rgba(136, 19, 55, 0.06);
+}
+
+thead {
+    background: linear-gradient(90deg, var(--sheep-red-deep) 0%, var(--sheep-red) 100%);
+    color: #fef3c7;
+}
+
+th {
+    padding: 13px 14px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+    border: none;
+    border-bottom: 3px solid var(--sheep-gold-bright);
+}
+
+td {
+    padding: 12px 14px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid #fef3c7;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #fffbeb;
+}
+
+tbody tr:hover {
+    background-color: #fef3c7;
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 表格內嵌表單歸零，避免撐開儲存格 */
+td form {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    display: inline-block;
+}
+
+/* =========================================================
+   超連結與導覽按鈕（查看細目、回首頁）
+   ========================================================= */
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--sheep-red-deep);
+    font-weight: 700;
+    padding: 7px 18px;
+    border: 1.5px solid var(--sheep-gold);
+    border-radius: 10px;
+    background-color: var(--sheep-gold-soft);
+    transition: all 0.2s ease;
+    margin-top: 8px;
+}
+
+a:hover {
+    background-color: var(--sheep-red);
+    border-color: var(--sheep-red);
+    color: #fffbeb;
+    box-shadow: 0 4px 10px rgba(200, 30, 30, 0.25);
+}
+
+/* 表格內的「查看細目」連結精簡化 */
+td a {
+    margin-top: 0;
+    padding: 5px 12px;
+    font-size: 0.88rem;
+}
+
+/* 驗證碼圖片微調（支援登入頁 img） */
+img {
+    vertical-align: middle;
+    border-radius: 8px;
+    border: 1.5px solid #fcd34d;
+    margin-left: 6px;
+}
+
+/* =========================================================
+   響應式設計 (手機版適配)
+   ========================================================= */
+
+@media (max-width: 768px) {
+    body {
+        margin: 12px;
+        padding: 24px 18px;
+    }
+
+    body::before {
+        margin: -24px -18px 20px -18px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"] {
+        width: 100%;
+        margin: 6px 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
