@@ -19,11 +19,22 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		
-		http.authorizeHttpRequests(auth -> 
-				auth.requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
-					.anyRequest().authenticated())
-			.formLogin(form -> form.defaultSuccessUrl("/orders", true).permitAll())
-			.logout(logout -> logout.logoutSuccessUrl("/login?logout").permitAll());
+		http.authorizeHttpRequests(auth -> auth
+					.requestMatchers("/login", "/css/**", "/js/**", "/images/**").permitAll()
+					.anyRequest().authenticated()
+			)
+			.formLogin(form -> form
+					//.defaultSuccessUrl("/orders", true).permitAll()
+					.loginPage("/login") // GET 請求
+					.loginProcessingUrl("/login") // POST 請求 (要與 Login 表單的 action 設定請求一致 )
+					.defaultSuccessUrl("/orders", true)
+					.failureUrl("/login?error")
+					.permitAll()
+			)
+			.logout(logout -> logout
+					.logoutSuccessUrl("/login?logout")
+					.permitAll()
+			);
 		
 		return http.build();
 		
