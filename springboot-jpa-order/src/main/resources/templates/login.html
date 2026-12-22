@@ -8,19 +8,17 @@
 	<body>
 		<h1>登入訂單系統</h1>
 		
-		<div th:if="${param.error}">
+		<p th:if="${param.error}">
 			登入失敗, 請確認帳號與密碼
-		</div>
+		</p>
 		
-		<div th:if="${param.captchaError}">
+		<p th:if="${param.captchaError}">
 			驗證碼錯誤
-		</div>
+		</p>
 		
-		<div th:if="${param.logout}">
+		<p th:if="${param.logout}">
 			你已成功登出
-		</div>
-		
-		<p />
+		</p>
 		
 		<form th:action="@{/login}" method="post">
 			帳號: <input type="text" id="username" name="username" placeholder="請輸入帳號" required /><p />
