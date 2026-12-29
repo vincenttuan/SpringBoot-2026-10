@@ -18,7 +18,7 @@ public class AES_Sample {
 		System.out.println("AES(ECB)範例");
 		System.out.println("===============================");
 		String originalText = "2026 年終發 6 個月";
-		System.out.printf("原始明文: %s%n", originalText);
+		System.out.printf("明文 : %s%n", originalText);
 		System.out.println("-------------------------------");
 		
 		/**
