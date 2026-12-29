@@ -43,7 +43,7 @@ public class AES_Sample {
 		 * 解密流程: 解碼(Base64) -> 解密(decryptionECB) -> 明文 
 		 * */
 		// 4. 解碼
-		byte[] decoderECBBase64 = Base64.getDecoder().decode(encryptionECB);
+		byte[] decoderECBBase64 = Base64.getDecoder().decode(encoderECBBase64);
 		System.out.printf("解碼後 : %s%n", Arrays.toString(decoderECBBase64));
 		
 		// 5. 解密(必須要與當時加密時使用同一個金鑰)
