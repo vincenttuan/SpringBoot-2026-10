@@ -39,8 +39,8 @@ public class RSA_Sample {
 		System.out.printf("解碼: %s%n", Arrays.toString(decodedBase64));
 		
 		// 5. 解密
-		byte[] textBytes = KeyUtil.decryptWithPrivateKey(privateKey, decodedBase64);
-		String text = new String(textBytes);
+		byte[] decryptedBytes = KeyUtil.decryptWithPrivateKey(privateKey, decodedBase64);
+		String text = new String(decryptedBytes);
 		System.out.printf("解密: %s%n", text);
 	}
 	
