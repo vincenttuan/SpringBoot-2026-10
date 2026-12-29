@@ -30,25 +30,26 @@ public class AES_Sample {
 		
 		// 2. 進行加密 - 選擇 ECB 模式並透過金鑰進行對明文的加密
 		byte[] encryptionECB = KeyUtil.encryptWithAESKey(keySpec, originalText);
-		System.out.printf("加密後 : %s%n", Arrays.toString(encryptionECB));
+		System.out.printf("加密 : %s%n", Arrays.toString(encryptionECB));
 		
 		// 3. 編碼 - 透過 Base64 編碼以利傳輸
 		String encoderECBBase64 = Base64.getEncoder().encodeToString(encryptionECB);
-		System.out.printf("編碼後 : %s%n", encoderECBBase64);
-		
+		System.out.printf("編碼 : %s%n", encoderECBBase64);
+		System.out.printf("傳送 : %s%n", encoderECBBase64);
 		System.out.println("-------------------------------");
 		
 		/**
 		 * 利用 AES 進行解密
 		 * 解密流程: 解碼(Base64) -> 解密(decryptionECB) -> 明文 
 		 * */
+		System.out.printf("收到 : %s%n", encoderECBBase64);
 		// 4. 解碼
 		byte[] decoderECBBase64 = Base64.getDecoder().decode(encoderECBBase64);
-		System.out.printf("解碼後 : %s%n", Arrays.toString(decoderECBBase64));
+		System.out.printf("解碼 : %s%n", Arrays.toString(decoderECBBase64));
 		
 		// 5. 解密(必須要與當時加密時使用同一個金鑰)
 		String decryptedECB = KeyUtil.decryptWithAESKey(keySpec, decoderECBBase64);
-		System.out.printf("解密後 : %s%n", decryptedECB);
+		System.out.printf("解密 : %s%n", decryptedECB);
 	}
 
 }
