@@ -1,6 +1,7 @@
 package javasecurity.encryption;
 
 import java.util.Arrays;
+import java.util.Base64;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -30,6 +31,10 @@ public class AES_Sample {
 		// 2. 進行加密 - 選擇 ECB 模式並透過金鑰進行對明文的加密
 		byte[] encryptionECB = KeyUtil.encryptWithAESKey(keySpec, originalText);
 		System.out.printf("加密後 : %s%n", Arrays.toString(encryptionECB));
+		
+		// 3. 編碼 - 透過 Base64 編碼以利傳輸
+		String encoderECBBase64 = Base64.getEncoder().encodeToString(encryptionECB);
+		System.out.printf("編碼後 : %s%n", encoderECBBase64);
 		
 	}
 
