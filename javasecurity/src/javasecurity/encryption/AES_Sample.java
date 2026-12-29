@@ -1,14 +1,36 @@
 package javasecurity.encryption;
 
+import java.util.Arrays;
+
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+
+import javasecurity.util.KeyUtil;
+
 // AES 對稱式加密
 public class AES_Sample {
 	
-	// 建立一個 AES Key (256 bits, 32bytes) 金鑰
+	// 建立一個 AES Key (256 bits, 32bytes)
 	public static final String KEY = "012345678901234567890123456789AB"; // 自建 32 個字元 
 	
-	public static void main(String[] args) {
+	public static void main(String[] args) throws Exception {
+		System.out.println("AES(ECB)範例");
+		System.out.println("===============================");
+		String originalText = "2026 年終發 6 個月";
+		System.out.printf("原始明文: %s%n", originalText);
+		System.out.println("-------------------------------");
 		
-
+		/**
+		 * 利用 AES 進行加密
+		 * 加密流程:明文 -> 加密(encryptionECB) -> 編碼(Base64)
+		 * */
+		// 1. 建立 AES 密鑰規範
+		SecretKey keySpec = new SecretKeySpec(KEY.getBytes(), "AES"); // 金鑰
+		
+		// 2. 進行加密 - 選擇 ECB 模式並透過金鑰進行對明文的加密
+		byte[] encryptionECB = KeyUtil.encryptWithAESKey(keySpec, originalText);
+		System.out.printf("加密後 : %s%n", Arrays.toString(encryptionECB));
+		
 	}
 
 }
