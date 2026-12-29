@@ -36,6 +36,19 @@ public class AES_Sample {
 		String encoderECBBase64 = Base64.getEncoder().encodeToString(encryptionECB);
 		System.out.printf("編碼後 : %s%n", encoderECBBase64);
 		
+		System.out.println("-------------------------------");
+		
+		/**
+		 * 利用 AES 進行解密
+		 * 解密流程: 解碼(Base64) -> 解密(decryptionECB) -> 明文 
+		 * */
+		// 4. 解碼
+		byte[] decoderECBBase64 = Base64.getDecoder().decode(encryptionECB);
+		System.out.printf("解碼後 : %s%n", Arrays.toString(decoderECBBase64));
+		
+		// 5. 解密(必須要與當時加密時使用同一個金鑰)
+		String decryptedECB = KeyUtil.decryptWithAESKey(keySpec, decoderECBBase64);
+		System.out.printf("解密後 : %s%n", decryptedECB);
 	}
 
 }
